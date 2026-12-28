@@ -272,7 +272,7 @@ pub enum UiEvent {
     SendResult {
         local_id: String,
         chat_id: String,
-        result: Result<(), String>,
+        result: Result<String, String>,
     },
     MediaDownloaded {
         chat_id: String,
@@ -285,7 +285,7 @@ pub enum UiEvent {
         error: String,
     },
     StatusSent {
-        result: Result<(), String>,
+        result: Result<String, String>,
     },
     Flash {
         text: String,

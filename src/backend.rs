@@ -527,7 +527,7 @@ async fn send_text(
     chat_id: &str,
     text: String,
     reply: Option<QuotedRef>,
-) -> Result<(), String> {
+) -> Result<String, String> {
     let jid: Jid = chat_id
         .parse()
         .map_err(|e| format!("JID tidak valid: {e:?}"))?;
@@ -538,7 +538,7 @@ async fn send_text(
     client
         .send_message(&jid, msg)
         .await
-        .map(|_| ())
+        .map(|r| r.message_id.as_str().to_owned())
         .map_err(|e| format!("{e}"))
 }
 
@@ -548,7 +548,7 @@ async fn send_voice(
     ogg: Vec<u8>,
     seconds: u32,
     reply: Option<QuotedRef>,
-) -> Result<(), String> {
+) -> Result<String, String> {
     let jid: Jid = chat_id
         .parse()
         .map_err(|e| format!("JID tidak valid: {e:?}"))?;
@@ -569,7 +569,7 @@ async fn send_voice(
     client
         .send_message(&jid, msg)
         .await
-        .map(|_| ())
+        .map(|r| r.message_id.as_str().to_owned())
         .map_err(|e| format!("{e}"))
 }
 
@@ -580,7 +580,7 @@ async fn send_media(
     mode: MediaMode,
     caption: String,
     reply: Option<QuotedRef>,
-) -> Result<(), String> {
+) -> Result<String, String> {
     let jid: Jid = chat_id
         .parse()
         .map_err(|e| format!("JID tidak valid: {e:?}"))?;
@@ -629,7 +629,7 @@ async fn send_media(
             client
                 .send_message(&jid, msg)
                 .await
-                .map(|_| ())
+                .map(|r| r.message_id.as_str().to_owned())
                 .map_err(|e| format!("{e}"))
         }
         MediaMode::PhotoVideo => match kind {
@@ -652,7 +652,7 @@ async fn send_media(
                 client
                     .send_message(&jid, msg)
                     .await
-                    .map(|_| ())
+                    .map(|r| r.message_id.as_str().to_owned())
                     .map_err(|e| format!("{e}"))
             }
             MediaKind::Video => {
@@ -671,7 +671,7 @@ async fn send_media(
                 client
                     .send_message(&jid, msg)
                     .await
-                    .map(|_| ())
+                    .map(|r| r.message_id.as_str().to_owned())
                     .map_err(|e| format!("{e}"))
             }
             _ => Err("File bukan foto atau video.".into()),
@@ -700,7 +700,7 @@ async fn send_media(
             client
                 .send_message(&jid, msg)
                 .await
-                .map(|_| ())
+                .map(|r| r.message_id.as_str().to_owned())
                 .map_err(|e| format!("{e}"))
         }
         MediaMode::Audio => {
@@ -722,7 +722,7 @@ async fn send_media(
                 client
                     .send_message(&jid, msg)
                     .await
-                    .map(|_| ())
+                    .map(|r| r.message_id.as_str().to_owned())
                     .map_err(|e| format!("{e}"))
             } else {
                 Err("File bukan audio.".into())

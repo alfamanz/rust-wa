@@ -316,6 +316,18 @@ impl RustWaApp {
                         } else {
                             MessageStatus::Failed
                         };
+                        if let Ok(remote_id) = &result {
+                            if !remote_id.is_empty() {
+                                msg.id = remote_id.clone();
+                            }
+                        }
+                    }
+                }
+                if let Ok(remote_id) = &result {
+                    if !remote_id.is_empty()
+                        && self.open_menu_msg.as_deref() == Some(local_id.as_str())
+                    {
+                        self.open_menu_msg = Some(remote_id.clone());
                     }
                 }
                 match result {
