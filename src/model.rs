@@ -285,7 +285,7 @@ pub enum UiEvent {
         error: String,
     },
     StatusSent {
-        result: Result<String, String>,
+        result: Result<(), String>,
     },
     Flash {
         text: String,
