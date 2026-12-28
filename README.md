@@ -43,10 +43,23 @@ cargo run --release
 Workflow ada di `.github/workflows/build.yml` dan otomatis jalan saat push ke `main`,
 pull request, atau manual (`workflow_dispatch`). Workflow akan:
 
-1. Build release untuk Windows x86_64 saja (Linux/macOS bisa di-build dari source).
-2. Mengunggah artifact `rust-wa-windows-x86_64.zip` di tab Actions.
-3. Saat push tag `v*` (contoh `git tag v0.1.0 && git push origin v0.1.0`), membuat
+1. Build release Windows untuk tiga arsitektur:
+   - `rust-wa-windows-x86_64.zip` — Windows 64-bit Intel/AMD (paling umum).
+   - `rust-wa-windows-x86.zip` — Windows 32-bit (jalan juga di Windows 64-bit).
+   - `rust-wa-windows-arm64.zip` — Windows on ARM.
+2. Mengunggah artifact di tab Actions.
+3. Saat push tag `v*` (contoh `git tag v0.2.0 && git push origin v0.2.0`), membuat
    GitHub Release dan melampirkan semua artifact.
+
+## Kompatibilitas Windows
+
+- **Windows 10 / 11** (64-bit, 32-bit, dan ARM64): didukung dengan binary MSVC di atas.
+  Pengguna Windows 11 ARM64 juga bisa menjalankan binary x86_64/x86 lewat emulasi.
+- **Visual C++ Redistributable tidak wajib**: CRT di-link statis (`+crt-static`).
+- **Windows 7 / 8 / 8.1 tidak didukung**: Rust modern dan `whatsapp-rust` (MSRV 1.95)
+  hanya menargetkan Windows 10+, jadi tidak bisa dikompilasi untuk Windows lama.
+- Butuh driver GPU dengan dukungan OpenGL 2.0+ (umumnya sudah ada di Windows 10/11;
+  VM/RDP tanpa akselerasi GPU bisa gagal menampilkan jendela).
 
 ## Struktur
 
