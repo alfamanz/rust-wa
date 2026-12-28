@@ -272,6 +272,7 @@ async fn run_backend(
                                 ChatActivity::Typing => TypingState::Typing,
                                 ChatActivity::RecordingAudio => TypingState::Recording,
                                 ChatActivity::Idle => TypingState::Stopped,
+                                _ => TypingState::Stopped,
                             };
                             Some(Ingest::Typing {
                                 chat_id: p.source.chat.to_string(),

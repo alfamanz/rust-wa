@@ -14,7 +14,7 @@ use crate::model::{
 };
 use crate::util::{
     display_name_for_jid, ext_lower, format_chat_time, format_duration, format_relative,
-    format_size, format_time, kind_for_path, mime_for_ext, open_path, sanitize_file_name,
+    format_size, format_time, kind_for_path, mime_for_ext, open_path,
 };
 
 const BG: Color32 = Color32::from_rgb(0x0b, 0x14, 0x18);
@@ -231,7 +231,10 @@ impl RustWaApp {
                 self.connected = false;
                 self.qr = None;
                 self.pair_code = None;
-                self.recorder = None;
+                if let Some((rec, _, _)) = self.recorder.take() {
+                    rec.cancel();
+                }
+                self.player = None;
                 self.logged_out = Some(msg);
             }
             UiEvent::Status(status) => {
@@ -1995,7 +1998,7 @@ impl RustWaApp {
                                 MediaKind::Image | MediaKind::Sticker | MediaKind::Video
                             ) {
                                 if let Some(tex) = texture.as_ref() {
-                                    let size = tex.size_vec2();
+                                    let size = tex.resolution_vec2();
                                     let avail_w = (ui.available_width() - 20.0).max(280.0);
                                     let (w, h) = fit_size(size, avail_w, 560.0);
                                     ui.add(egui::Image::new((tex.id(), egui::vec2(w, h))));
@@ -2131,7 +2134,7 @@ impl RustWaApp {
                                 MediaKind::Image | MediaKind::Sticker | MediaKind::Video
                             ) {
                                 if let Some(tex) = texture.as_ref() {
-                                    let size = tex.size_vec2();
+                                    let size = tex.resolution_vec2();
                                     let avail_w = (ui.available_width() - 10.0).max(220.0);
                                     let (w, h) = fit_size(size, avail_w, 460.0);
                                     ui.add(
@@ -2346,7 +2349,7 @@ fn bubble_image_ui(
     actions: &mut Vec<MsgAction>,
 ) {
     if let Some(tex) = texture {
-        let size = tex.size_vec2();
+        let size = tex.resolution_vec2();
         let (w, h) = fit_size(size, max_w, max_h);
         let resp = ui
             .add(
@@ -2413,7 +2416,7 @@ fn bubble_video_ui(
     actions: &mut Vec<MsgAction>,
 ) {
     if let Some(tex) = texture {
-        let size = tex.size_vec2();
+        let size = tex.resolution_vec2();
         let (w, h) = fit_size(size, 260.0, 240.0);
         let resp = ui
             .add(

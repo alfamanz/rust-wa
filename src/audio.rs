@@ -69,7 +69,7 @@ fn record_thread(stop: Arc<AtomicBool>) -> Result<(Vec<u8>, u32), String> {
     let err_buf = Arc::new(Mutex::new(None::<String>));
     let err_fn = {
         let err_buf = Arc::clone(&err_buf);
-        move |err| {
+        move |err: cpal::StreamError| {
             if let Ok(mut e) = err_buf.lock() {
                 *e = Some(err.to_string());
             }
