@@ -43,9 +43,8 @@ cargo run --release
 Workflow ada di `.github/workflows/build.yml` dan otomatis jalan saat push ke `main`,
 pull request, atau manual (`workflow_dispatch`). Workflow akan:
 
-1. Build release untuk Linux x86_64 dan Windows x86_64 (macOS bisa di-build dari source,
-   tetapi runner macOS tidak tersedia untuk akun ini sehingga belum masuk matrix).
-2. Mengunggah artifact `rust-wa-<platform>` di tab Actions.
+1. Build release untuk Windows x86_64 saja (Linux/macOS bisa di-build dari source).
+2. Mengunggah artifact `rust-wa-windows-x86_64.zip` di tab Actions.
 3. Saat push tag `v*` (contoh `git tag v0.1.0 && git push origin v0.1.0`), membuat
    GitHub Release dan melampirkan semua artifact.
 
