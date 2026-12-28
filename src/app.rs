@@ -699,10 +699,10 @@ fn apply_style(ctx: &egui::Context) {
     visuals.selection.stroke = egui::Stroke::new(1.0, TEXT);
     ctx.set_visuals(visuals);
 
-    let mut style = (*ctx.style()).clone();
-    style.spacing.item_spacing = egui::vec2(8.0, 8.0);
-    style.spacing.button_padding = egui::vec2(10.0, 6.0);
-    ctx.set_style(style);
+    ctx.all_styles_mut(|style| {
+        style.spacing.item_spacing = egui::vec2(8.0, 8.0);
+        style.spacing.button_padding = egui::vec2(10.0, 6.0);
+    });
 }
 
 fn cache_path() -> PathBuf {
@@ -883,7 +883,7 @@ fn chat_row(
             });
         let resp = ui.interact(
             inner.response.rect,
-            ui.id().with("row_click"),
+            ui.scope_id().with("row_click"),
             egui::Sense::click(),
         );
         if resp.clicked() {
