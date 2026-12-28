@@ -27,7 +27,7 @@ jobs:
           - os: windows-latest
             name: windows-x86_64
             artifact: rust-wa-windows-x86_64
-          - os: macos-latest
+          - os: macos-14
             name: macos-aarch64
             artifact: rust-wa-macos-aarch64
     steps:
